@@ -29,3 +29,19 @@ bot.plant = function(seedName)
 	bot.placeItem
 end function
 ```
+
+### Example: bot.clearGrid
+
+Here's a more complex example that takes two parameters, the width and height of an area to clear, and then moves the bot back and forth, clearing that area.  This involves two right turns at the end of the even rows, and two left turns at the of the odd rows, in order to keep the bot advancing down the rows.
+```
+bot.clearGrid = function(width, height)
+	for h in range(0, height-1)
+		bot.clearAndMove width
+		if h % 2 then
+			bot.right; bot.clearAndMove; bot.right
+		else
+			bot.left; bot.clearAndMove; bot.left
+		end if
+	end for
+end function
+```
