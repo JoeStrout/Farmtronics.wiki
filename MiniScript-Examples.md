@@ -1,0 +1,1 @@
+A whole bunch of MiniScript examples can be found at [RosettaCode](http://www.rosettacode.org/wiki/Category:MiniScript).  Any of those examples (except for a few that specifically require Mini Micro) should work fine on both the Farmtronics Home Computer, and on any Farmtronics Bot.
