@@ -2,11 +2,12 @@ The `farm` module contains methods to get information about the farm.  In partic
 
 ### Example: Farm Info
 
-This example scans the entire farm, counting how many times each type of thing (Weeds, Stone, etc.) appears.
+This example scans the entire farm, counting how many times each type of thing (Weeds, Stone, Twig, Tree, Grass, etc.) appears.
 
 ```
 // Farm info
 counts = {}
+total = 0
 for x in range(0, farm.width)
 	for y in range(0, farm.height)
 		t = farm.tile(x,y)
