@@ -8,7 +8,7 @@ Welcome to the Farmtronics wiki!
   - Select the bottom-most option, *Farmtronics Home Computer*.
   - Type code at the prompt.  See https://miniscript.org for documentation on the language (and in particular, be sure to keep the [Quick Reference](https://miniscript.org/files/MiniScript-QuickRef.pdf) handy).
   - Also be sure to try the `help` command, and read through the various topics there.
-  - To break out of a running program, press Control-C.
+  - To break out of a running program, press Control-C.  (Except for the `edit` command; exit that with Control-Q or the Esc key.)
   - Press **Esc** at the prompt, or click the [x] button to exit.
 3. To obtain and use a **bot**:
   - On the Home Computer, use the `toDo` command to see the tasks you still need to complete.  Complete them.
