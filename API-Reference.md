@@ -62,6 +62,8 @@ Key | Value Type | Value
 `harvestable` | boolean | whether this crop is ready to harvest
 `harvestMethod` | integer | 0 = normal (hand), 1 = scythe
 
+Note 1: The `mature` flag does not seem to be used by the game on ordinary crops.  Use `harvestable` if you want to know when a crop is ready.
+
 Example: this script, on a bot, will print information about the crop ahead of it.
 
 ```
