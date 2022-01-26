@@ -81,3 +81,5 @@ end if
 ```
 
 ## Bot Module
+
+*Bot documentation coming soon.  Till then, try `help "bot"` on any Farmtronics computer.*
