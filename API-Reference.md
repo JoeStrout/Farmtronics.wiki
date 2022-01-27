@@ -82,4 +82,12 @@ end if
 
 ## Bot Module
 
-*Bot documentation coming soon.  Till then, try `help "bot"` on any Farmtronics computer.*
+*Bot documentation is still in progress.  Meanwhile, try `help "bot"` on any Farmtronics computer.*
+
+The following properties may be both read (to get the current status of the bot) and written (to change the bot's state):
+
+Name | Type | Meaning
+--- | --- | ---
+currentToolIndex | integer | index of the inventory item the bot is holding: 0 for the first item, 1 for the second, etc.
+statusColor | color string | color of the status light, e.g. "#FFFF00" for yellow
+
