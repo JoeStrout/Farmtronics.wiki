@@ -82,12 +82,34 @@ end if
 
 ## Bot Module
 
-*Bot documentation is still in progress.  Meanwhile, try `help "bot"` on any Farmtronics computer.*
-
 The following properties may be both read (to get the current status of the bot) and written (to change the bot's state):
 
 Name | Type | Meaning
 --- | --- | ---
-currentToolIndex | integer | index of the inventory item the bot is holding: 0 for the first item, 1 for the second, etc.
-statusColor | color string | color of the status light, e.g. "#FFFF00" for yellow
+`currentToolIndex` | integer | index of the inventory item the bot is holding: 0 for the first item, 1 for the second, etc.
+`statusColor` | color string | color of the status light, e.g. "#FFFF00" for yellow
 
+These properties may be read, but not overwritten:
+
+Name | Type | Meaning
+--- | --- | ---
+`position` | map | current tile position: `x`, `y`, and `area` (a `Location`)
+`facing` | integer | direction bot is facing: 0=north, 1=east, 2=south, 3=west
+`energy` | integer | how much power the bot has left (0-270)
+`inventory` | list | what item is in each slot of the bot's inventory
+`here` | Location | shortcut for `bot.position.area`
+`ahead` | map | tile information for the spot directly in front of the robot
+
+Finally, the `bot` module contains these methods:
+
+Name | Effect
+--- | --- 
+`forward` | moves bot forward 1 tile
+`left` | turns bot 90° to the left
+`right` | turns bot 90° to the right
+`select` _toolNameOrIndex_ | sets `currentToolIndex` to the corresponding item
+`useTool` | applies current tool/item to the tile ahead of the robot
+`clearAhead` | select and apply appropriate tool to clear tile ahead of the robot (Note 2)
+`clearAndMove` _distance=1_ | clear and move forward a given number of tiles (Note 2)
+
+Note 2: Both `clearAhead` and `clearAndMove` are defined in /sys/startup.ms, and return 1 (`true`) if successful, or 0 (`false`) in case of failure (because the bot is facing some obstacle it can't clear).
