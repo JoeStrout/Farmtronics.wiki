@@ -108,6 +108,8 @@ Name | Effect
 `left` | turns bot 90° to the left
 `right` | turns bot 90° to the right
 `select` _toolNameOrIndex_ | sets `currentToolIndex` to the corresponding item
+`placeItem` | place the selected item down ahead of the robot
+`harvest` | harvest the crop in front of the robot (returns true on success)
 `useTool` | applies current tool/item to the tile ahead of the robot
 `clearAhead` | select and apply appropriate tool to clear tile ahead of the robot (Note 2)
 `clearAndMove` _distance=1_ | clear and move forward a given number of tiles (Note 2)
