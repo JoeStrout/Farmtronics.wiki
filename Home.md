@@ -25,5 +25,5 @@ Welcome to the Farmtronics wiki!
 
 ## Getting Help
 
-* [https://discord.gg/7s6zajx](MiniScript Discord server)
-* [https://forums.miniscript.org/](MiniScript forums)
+* [MiniScript Discord server](https://discord.gg/7s6zajx)
+* [MiniScript forums](https://forums.miniscript.org/)
