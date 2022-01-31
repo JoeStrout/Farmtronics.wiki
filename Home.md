@@ -22,3 +22,8 @@ Welcome to the Farmtronics wiki!
 * [[Bot Code Examples]]
 * [[Farm Code Examples]]
 * [[General MiniScript Examples|MiniScript Examples]]
+
+## Getting Help
+
+* [https://discord.gg/7s6zajx](MiniScript Discord server)
+* [https://forums.miniscript.org/](MiniScript forums)
