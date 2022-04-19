@@ -17,6 +17,12 @@ Welcome to the Farmtronics wiki!
   - Right-click a bot to access its computer console.
   - Type code at the prompt.  This is the same code as on the Home Computer, but allows for some additional commands, like `bot.position`, `bot.ahead`, `bot.left`, `bot.right`, `bot.forward`, `bot.inventory`, `bot.currentToolIndex` (which can be assigned to), and `bot.useTool`.
 
+## Auto-Start
+
+Both the Home Computer and any bots on your farm (not inside a chest or your inventory) will automatically start at the start of each day.  If you have a script called exactly `startup.ms` in the root directory, this script will automatically run.  You may use this to make your bots get to work on their own.
+
+Note that `startup.ms`, like all other files on the `/usr` disk, is shared among all bots and the Home Computer.  So you will probably want to write your startup script so that it checks if `bot == null`, and bails out (perhaps with `[exit](https://miniscript.org/wiki/Exit)`) in this case.
+
 ## Code Examples
 
 * [[Bot Code Examples]]
