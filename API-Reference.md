@@ -13,6 +13,7 @@ Function | Usage
 `input`(*prompt*) | Get a string of input from the user (https://miniscript.org/wiki/Input)
 `key` | Module related to keyboard input; see https://miniscript.org/wiki/Key
 `text` | Reference to the [TextDisplay](https://miniscript.org/wiki/TextDisplay)
+`world` | Returns information about the current state of the world
 
 ## Location Class
 
