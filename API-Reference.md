@@ -83,7 +83,9 @@ end if
 
 ## Bot Module
 
-The following properties may be both read (to get the current status of the bot) and written (to change the bot's state):
+The global function `bot` returns a reference to the bot module, _when code is running on a robot_.  On the Home Computer, `bot` returns null.
+
+The following properties of `bot` may be both read (to get the current status of the bot) and written (to change the bot's state):
 
 Name | Type | Meaning
 --- | --- | ---
@@ -116,3 +118,28 @@ Name | Effect
 `clearAndMove` _distance=1_ | clear and move forward a given number of tiles (Note 2)
 
 Note 2: Both `clearAhead` and `clearAndMove` are defined in /sys/startup.ms, and return 1 (`true`) if successful, or 0 (`false`) in case of failure (because the bot is facing some obstacle it can't clear).
+
+## World Module
+
+The following properties of `world` may be read, but not overwritten:
+
+Name | Type | Meaning
+--- | --- | ---
+`timeOfDay` | integer | current in-game time, from 0600 (6 AM) to 2400 (midnight)
+`daySinceGameStart` | integer | day number since start of game (value 1 means day 1, year 1)
+`dayOfSeason` | integer | the current day in the in-game season, from 1 to 28
+`dayOfWeek` | integer | current day of the week: 0 = Sunday, 6 = Saturday
+`dayOfWeekName` | string | name of the current in-game day, e.g. "Tuesday"
+`year` | integer | the current in-game year, starting at 1
+`season` | integer | the season number, from 0 (Spring) to 3 (Winter)
+`seasonName` | string | name of the current season
+`weather` | string | current weather: sunny, stormy, raining, snowing, or windy
+`luck` | number | current daily luck value (a small positive or negative number)
+
+In addition, the `world` module contains these methods:
+
+Name | Effect
+--- | --- 
+`chat` _message_ | adds the given message to the in-game chat, prefixed with the bot name or "Home Computer"
+`chatMessages` | returns up to 10 most recent chat messages as a list of strings
+
