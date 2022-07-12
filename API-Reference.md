@@ -15,6 +15,12 @@ Function | Usage
 `text` | Reference to the [TextDisplay](https://miniscript.org/wiki/TextDisplay)
 `world` | Returns information about the current state of the world
 
+In addition to the above global methods (which should be read but not written), there is a special global variable which may be assigned to:
+
+Variable | Default Value | Meaning
+--- | --- | ---
+screenColor | "#333399" | color of screen background
+
 ## Location Class
 
 The Location class represents one area of the map.  Each time you walk off the edge of the map (or through a door), the screen briefly goes dark, and then you appear in another part of the map, you have changed to a different location.  Your farm is a Location, accessible via the global reference `farm`.  You can also get a bot's location using `bot.here` (or `bot.position.area`).
