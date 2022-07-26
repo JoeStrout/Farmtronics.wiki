@@ -50,6 +50,12 @@ Key | Value Type | Value
 `tapped` | boolean | whether this tree has been tapped
 `hasSeed` | boolean | whether this tree has seeds available
 
+For chests and bots, you will also get:
+
+Key | Value Type | Value
+--- | --- | ---
+`inventory` | list | list of items contained in this chest/bot
+
 When the base type is "HoeDirt", then you will get:
 
 Key | Value Type | Value
@@ -118,9 +124,10 @@ Name | Effect
 `right` | turns bot 90° to the right
 `select` _toolNameOrIndex_ | sets `currentToolIndex` to the corresponding item
 `placeItem` | place the selected item down ahead of the robot
-`harvest` | harvest the crop in front of the robot (returns true on success)
-`useTool` | applies current tool/item to the tile ahead of the robot
-`clearAhead` | select and apply appropriate tool to clear tile ahead of the robot (Note 2)
+`takeItem` _n_ | take an item from slot _n_ of the chest/bot ahead
+`harvest` | harvest the crop/product in front of the bot (returns true on success)
+`useTool` | applies current tool/item to the tile ahead of the bot
+`clearAhead` | select and apply appropriate tool to clear tile ahead of the bot (Note 2)
 `clearAndMove` _distance=1_ | clear and move forward a given number of tiles (Note 2)
 
 Note 2: Both `clearAhead` and `clearAndMove` are defined in /sys/startup.ms, and return 1 (`true`) if successful, or 0 (`false`) in case of failure (because the bot is facing some obstacle it can't clear).
