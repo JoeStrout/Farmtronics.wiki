@@ -101,6 +101,7 @@ The following properties of `bot` may be both read (to get the current status of
 
 Name | Type | Meaning
 --- | --- | ---
+`name` | string | bot's name, used to distinguish it from other bots in code, chat, etc.
 `currentToolIndex` | integer | index of the inventory item the bot is holding: 0 for the first item, 1 for the second, etc.
 `statusColor` | color string | color of the status light, e.g. "#FFFF00" for yellow
 
