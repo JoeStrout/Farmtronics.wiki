@@ -38,6 +38,7 @@ The tile information will be `null` for empty, unimproved ground.  For anything 
 Key | Value Type | Value
 --- | --- | ---
 `type` | string | base feature type
+`passable` | integer | true (1) if a bot could pass through this tile; false (0) if it's impassable
 
 For trees, you will also get:
 
@@ -93,22 +94,24 @@ else
 end if
 ```
 
-## Bot Module
+## Me Module
 
-The global function `bot` returns a reference to the bot module, _when code is running on a robot_.  On the Home Computer, `bot` returns null.
+The global function `me` returns a reference to the Machine Environment module.  These provide access to data and functions that affect only the machine (robot or home computer) that the code is running on.  Note that many of these really only apply to bots, and will do nothing useful on the home computer.
 
-The following properties of `bot` may be both read (to get the current status of the bot) and written (to change the bot's state):
+The following properties of `me` may be both read (to get the current status of the machine) and written (to change the machine's state):
 
 Name | Type | Meaning
 --- | --- | ---
-`name` | string | bot's name, used to distinguish it from other bots in code, chat, etc.
+`name` | string | machine name, used to distinguish it from others in code, chat, etc.
+`screenColor` | color string | background color of the screen
 `currentToolIndex` | integer | index of the inventory item the bot is holding: 0 for the first item, 1 for the second, etc.
-`statusColor` | color string | color of the status light, e.g. "#FFFF00" for yellow
+`statusColor` | color string | color of the bot status light, e.g. "#FFFF00" for yellow
 
 These properties may be read, but not overwritten:
 
 Name | Type | Meaning
 --- | --- | ---
+`isBot` | integer | true (1) if this machine is a bot; false (0) if it's the home computer
 `position` | map | current tile position: `x`, `y`, and `area` (a `Location`)
 `facing` | integer | direction bot is facing: 0=north, 1=east, 2=south, 3=west
 `energy` | integer | how much power the bot has left (0-270)
