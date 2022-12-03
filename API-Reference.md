@@ -4,7 +4,7 @@ The functions and classes added to the [MiniScript core](https://miniscript.org/
 
 Function | Usage
 --- | ---
-`bot` | Module of bot-related methods (bots only; `null` on the Home Computer)
+`me` | Module of methods/data related to the Machine Environment
 `env` | Environment options; see https://miniscript.org/wiki/Env
 `exit` | Exit the current script, returning to the command line
 `farm` | Reference to the Location that represents your farm
@@ -23,7 +23,7 @@ screenColor | "#333399" | color of screen background
 
 ## Location Class
 
-The Location class represents one area of the map.  Each time you walk off the edge of the map (or through a door), the screen briefly goes dark, and then you appear in another part of the map, you have changed to a different location.  Your farm is a Location, accessible via the global reference `farm`.  You can also get a bot's location using `bot.here` (or `bot.position.area`).
+The Location class represents one area of the map.  Each time you walk off the edge of the map (or through a door), the screen briefly goes dark, and then you appear in another part of the map, you have changed to a different location.  Your farm is a Location, accessible via the global reference `farm`.  You can also get a bot's location using `me.here` (or `me.position.area`).
 
 Once you have a reference to a Location, you may use the following properties and methods.
 
@@ -81,15 +81,15 @@ Note 1: The `mature` flag does not seem to be used by the game on ordinary crops
 Example: this script, on a bot, will print information about the crop ahead of it.
 
 ```
-if not bot.ahead then
+if not me.ahead then
   print "Nothing ahead."
-else if not bot.ahead.crop then
-  print "I see " + bot.ahead.type + " ahead, but no crop."
+else if not me.ahead.crop then
+  print "I see " + me.ahead.type + " ahead, but no crop."
 else
-  print "Growing: " + bot.ahead.crop.name
-  print "Growth phase: " + bot.ahead.crop.phase + "/" + bot.ahead.crop.maxPhase
-  if bot.ahead.crop.harvestable then
-    print "Ready to harvest with method " + bot.ahead.crop.harvestMethod
+  print "Growing: " + me.ahead.crop.name
+  print "Growth phase: " + me.ahead.crop.phase + "/" + me.ahead.crop.maxPhase
+  if me.ahead.crop.harvestable then
+    print "Ready to harvest with method " + me.ahead.crop.harvestMethod
   end if
 end if
 ```
@@ -116,7 +116,7 @@ Name | Type | Meaning
 `facing` | integer | direction bot is facing: 0=north, 1=east, 2=south, 3=west
 `energy` | integer | how much power the bot has left (0-270)
 `inventory` | list | what item is in each slot of the bot's inventory
-`here` | Location | shortcut for `bot.position.area`
+`here` | Location | shortcut for `me.position.area`
 `ahead` | map | tile information for the spot directly in front of the robot
 
 Finally, the `bot` module contains these methods:
