@@ -130,7 +130,7 @@ Name | Effect
 `select` _toolNameOrIndex_ | sets `currentToolIndex` to the corresponding item
 `placeItem` | place the selected item down ahead of the robot
 `takeItem` _n_ | take an item from slot _n_ of the chest/bot ahead
-`swapItem _idx1, idx2_ | swap the inventory items in slots _idx1_ and _idx2_
+`swapItem` _idx1, idx2_ | swap the inventory items in slots _idx1_ and _idx2_
 `harvest` | harvest the crop/product in front of the bot (returns true on success)
 `useTool` | applies current tool/item to the tile ahead of the bot
 `clearAhead` | select and apply appropriate tool to clear tile ahead of the bot (Note 2)
