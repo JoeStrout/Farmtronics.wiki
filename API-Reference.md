@@ -112,6 +112,7 @@ These properties may be read, but not overwritten:
 Name | Type | Meaning
 --- | --- | ---
 `isBot` | integer | true (1) if this machine is a bot; false (0) if it's the home computer
+`owner` | string | name of the player who owns this bot or computer
 `position` | map | current tile position: `x`, `y`, and `area` (a `Location`)
 `facing` | integer | direction bot is facing: 0=north, 1=east, 2=south, 3=west
 `energy` | integer | how much power the bot has left (0-270)
@@ -119,7 +120,7 @@ Name | Type | Meaning
 `here` | Location | shortcut for `me.position.area`
 `ahead` | map | tile information for the spot directly in front of the robot
 
-Finally, the `bot` module contains these methods:
+Finally, the `me` module contains these methods:
 
 Name | Effect
 --- | --- 
@@ -129,6 +130,7 @@ Name | Effect
 `select` _toolNameOrIndex_ | sets `currentToolIndex` to the corresponding item
 `placeItem` | place the selected item down ahead of the robot
 `takeItem` _n_ | take an item from slot _n_ of the chest/bot ahead
+`swapItem _idx1, idx2_ | swap the inventory items in slots _idx1_ and _idx2_
 `harvest` | harvest the crop/product in front of the bot (returns true on success)
 `useTool` | applies current tool/item to the tile ahead of the bot
 `clearAhead` | select and apply appropriate tool to clear tile ahead of the bot (Note 2)
