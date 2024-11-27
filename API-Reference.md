@@ -135,6 +135,7 @@ Name | Effect
 `useTool` | applies current tool/item to the tile ahead of the bot
 `clearAhead` | select and apply appropriate tool to clear tile ahead of the bot (Note 2)
 `clearAndMove` _distance=1_ | clear and move forward a given number of tiles (Note 2)
+`collect` | start collecting debris; use `me.collect false` to turn collection off
 
 Note 2: Both `clearAhead` and `clearAndMove` are defined in /sys/startup.ms, and return 1 (`true`) if successful, or 0 (`false`) in case of failure (because the bot is facing some obstacle it can't clear).
 
